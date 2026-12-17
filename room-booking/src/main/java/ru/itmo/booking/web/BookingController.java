@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,8 +38,9 @@ public class BookingController {
      * @return страница броней
      */
     @GetMapping
-    public Page<BookingResponse> search(BookingFilter filter, @PageableDefault(sort = "startTime") Pageable pageable) {
-        return service.search(filter, pageable);
+    public Page<BookingResponse> search(BookingFilter filter, @PageableDefault(sort = "startTime") Pageable pageable,
+                                        JwtAuthenticationToken auth) {
+        return service.search(filter, pageable, auth.getName(), isAdmin(auth));
     }
 
     /**
@@ -48,8 +50,8 @@ public class BookingController {
      * @return бронь
      */
     @GetMapping("/{id}")
-    public BookingResponse get(@PathVariable Long id) {
-        return service.get(id);
+    public BookingResponse get(@PathVariable Long id, JwtAuthenticationToken auth) {
+        return service.get(id, auth.getName(), isAdmin(auth));
     }
 
     /**
@@ -60,8 +62,8 @@ public class BookingController {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookingResponse create(@Valid @RequestBody BookingRequest request) {
-        return service.create(request);
+    public BookingResponse create(@Valid @RequestBody BookingRequest request, JwtAuthenticationToken auth) {
+        return service.create(request, auth.getName());
     }
 
     /**
@@ -71,7 +73,11 @@ public class BookingController {
      * @return отменённая бронь
      */
     @PatchMapping("/{id}/cancel")
-    public BookingResponse cancel(@PathVariable Long id) {
-        return service.cancel(id);
+    public BookingResponse cancel(@PathVariable Long id, JwtAuthenticationToken auth) {
+        return service.cancel(id, auth.getName(), isAdmin(auth));
+    }
+
+    private static boolean isAdmin(JwtAuthenticationToken auth) {
+        return auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
 }

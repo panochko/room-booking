@@ -1,8 +1,14 @@
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+  admin:
+    email: ${APP_ADMIN_EMAIL:}
+    password: ${APP_ADMIN_PASSWORD:}
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5433/booking
     username: booking
-    password: booking
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:

@@ -16,6 +16,21 @@
 
 ---
 
+## 🔐 Доступ (читать первым)
+
+Все запросы, кроме регистрации и входа, требуют заголовок `Authorization: Bearer <token>`; это относится
+и к примерам ниже. Комнатами управляет ADMIN, пользователь видит и отменяет только свои брони.
+Поле `ownerEmail` в запросе брони больше не передаётся: автор берётся из токена.
+
+Перед запуском: `cp room-booking/.env.example room-booking/.env` и задайте значения.
+
+    curl -X POST localhost:8080/api/auth/register -H 'Content-Type: application/json' -d '{"email":"a@b.ru","password":"long-password-1"}'
+    curl -X POST localhost:8080/api/auth/login -H 'Content-Type: application/json' -d '{"email":"a@b.ru","password":"long-password-1"}'
+
+Подробнее: [SECURITY.md](SECURITY.md).
+
+---
+
 ## 📖 О проекте
 
 Сервис помогает бронировать переговорные комнаты в офисе, коворкинге или библиотеке. Администратор заводит комнаты, сотрудники бронируют их на нужное время, а система следит, чтобы одну комнату нельзя было занять двумя бронями одновременно, даже если запросы приходят параллельно.
@@ -241,7 +256,6 @@ curl -X POST http://localhost:8080/api/bookings \
   -H "Content-Type: application/json" \
   -d '{
     "roomId": 1,
-    "ownerEmail": "anna@mail.ru",
     "startTime": "2030-05-20T10:00:00Z",
     "endTime": "2030-05-20T11:00:00Z"
   }'

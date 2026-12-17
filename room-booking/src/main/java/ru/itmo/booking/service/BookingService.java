@@ -50,7 +50,11 @@ public class BookingService {
      * @param pageable параметры пагинации и сортировки
      * @return страница броней
      */
-    public Page<BookingResponse> search(BookingFilter filter, Pageable pageable) {
+    public Page<BookingResponse> search(BookingFilter filter, Pageable pageable, String user, boolean admin) {
+        if (!admin) {
+            // Обычный пользователь видит только свои брони, что бы ни пришло в фильтре.
+            filter = new BookingFilter(filter.roomId(), user, filter.status(), filter.from(), filter.to());
+        }
         return bookings.findAll(filter.toSpecification(), pageable).map(BookingResponse::from);
     }
 
@@ -61,8 +65,8 @@ public class BookingService {
      * @return бронь
      * @throws EntityNotFoundException если бронь не найдена
      */
-    public BookingResponse get(Long id) {
-        return BookingResponse.from(find(id));
+    public BookingResponse get(Long id, String user, boolean admin) {
+        return BookingResponse.from(findAccessible(id, user, admin));
     }
 
     /**
@@ -75,7 +79,7 @@ public class BookingService {
      * @throws ResponseStatusException {@code 409}, если комната неактивна или занята на это время
      */
     @Transactional
-    public BookingResponse create(BookingRequest request) {
+    public BookingResponse create(BookingRequest request, String user) {
         Room room = rooms.findWithLockById(request.roomId()).orElseThrow(() -> roomNotFound(request.roomId()));
         if (!room.isActive()) {
             throw new ResponseStatusException(CONFLICT, "Комната недоступна для бронирования");
@@ -83,7 +87,7 @@ public class BookingService {
         if (bookings.existsOverlapping(room.getId(), CONFIRMED, request.startTime(), request.endTime())) {
             throw new ResponseStatusException(CONFLICT, "Комната занята на выбранное время");
         }
-        return BookingResponse.from(bookings.save(request.toEntity(room)));
+        return BookingResponse.from(bookings.save(request.toEntity(room, user)));
     }
 
     /**
@@ -95,8 +99,8 @@ public class BookingService {
      * @throws ResponseStatusException {@code 409}, если бронь уже начата, отменена или завершена
      */
     @Transactional
-    public BookingResponse cancel(Long id) {
-        Booking booking = find(id);
+    public BookingResponse cancel(Long id, String user, boolean admin) {
+        Booking booking = findAccessible(id, user, admin);
         if (booking.getStatus() != CONFIRMED || !booking.getStartTime().isAfter(Instant.now())) {
             throw new ResponseStatusException(CONFLICT, "Отменить можно только бронь, которая ещё не началась");
         }
@@ -146,8 +150,10 @@ public class BookingService {
         }
     }
 
-    private Booking find(Long id) {
+    /** Чужая бронь неотличима от несуществующей: так нельзя перебрать идентификаторы. */
+    private Booking findAccessible(Long id, String user, boolean admin) {
         return bookings.findById(id)
+                .filter(b -> admin || b.getOwnerEmail().equals(user))
                 .orElseThrow(() -> new EntityNotFoundException("Бронь с id=" + id + " не найдена"));
     }
 

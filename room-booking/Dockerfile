@@ -9,4 +9,6 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/room-booking-1.0.0.jar app.jar
 EXPOSE 8080
+RUN useradd --system --no-create-home app
+USER app
 ENTRYPOINT ["java", "-jar", "app.jar"]
