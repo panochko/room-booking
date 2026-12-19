@@ -12,7 +12,7 @@ import ru.itmo.booking.dto.RoomResponse;
 import ru.itmo.booking.repository.RoomRepository;
 
 /**
- * Бизнес-логика управления комнатами.
+ * Room management business logic.
  */
 @Service
 @RequiredArgsConstructor
@@ -22,32 +22,32 @@ public class RoomService {
     private final RoomRepository repository;
 
     /**
-     * Возвращает страницу комнат вместимостью не меньше заданной.
+     * Returns a page of rooms with at least the given capacity.
      *
-     * @param minCapacity минимальная вместимость
-     * @param pageable    параметры пагинации
-     * @return страница комнат
+     * @param minCapacity minimum capacity
+     * @param pageable    pagination parameters
+     * @return page of rooms
      */
     public Page<RoomResponse> findAll(int minCapacity, Pageable pageable) {
         return repository.findByCapacityGreaterThanEqual(minCapacity, pageable).map(RoomResponse::from);
     }
 
     /**
-     * Возвращает комнату по идентификатору.
+     * Returns a room by identifier.
      *
-     * @param id идентификатор
-     * @return комната
-     * @throws EntityNotFoundException если комната не найдена
+     * @param id identifier
+     * @return the room
+     * @throws EntityNotFoundException if the room is not found
      */
     public RoomResponse get(Long id) {
         return RoomResponse.from(find(id));
     }
 
     /**
-     * Создаёт комнату.
+     * Creates a room.
      *
-     * @param request данные комнаты
-     * @return созданная комната
+     * @param request room data
+     * @return the created room
      */
     @Transactional
     public RoomResponse create(RoomRequest request) {
@@ -55,12 +55,12 @@ public class RoomService {
     }
 
     /**
-     * Полностью обновляет комнату.
+     * Fully updates a room.
      *
-     * @param id      идентификатор
-     * @param request новые данные
-     * @return обновлённая комната
-     * @throws EntityNotFoundException если комната не найдена
+     * @param id      identifier
+     * @param request new data
+     * @return the updated room
+     * @throws EntityNotFoundException if the room is not found
      */
     @Transactional
     public RoomResponse update(Long id, RoomRequest request) {
@@ -68,10 +68,10 @@ public class RoomService {
     }
 
     /**
-     * Удаляет комнату; если у неё есть брони, БД не позволит это сделать.
+     * Deletes a room; the database will not allow it if the room has bookings.
      *
-     * @param id идентификатор
-     * @throws EntityNotFoundException если комната не найдена
+     * @param id identifier
+     * @throws EntityNotFoundException if the room is not found
      */
     @Transactional
     public void delete(Long id) {
@@ -80,6 +80,6 @@ public class RoomService {
 
     private Room find(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Комната с id=" + id + " не найдена"));
+                .orElseThrow(() -> new EntityNotFoundException("Room with id=" + id + " not found"));
     }
 }

@@ -22,7 +22,7 @@ import lombok.Setter;
 import java.time.Instant;
 
 /**
- * Бронирование комнаты на промежуток времени.
+ * A booking of a room for a time period.
  */
 @Entity
 @Table(name = "bookings", indexes = @Index(name = "idx_bookings_room_period", columnList = "room_id, start_time, end_time"))
@@ -33,34 +33,34 @@ import java.time.Instant;
 @Builder
 public class Booking {
 
-    /** Идентификатор. */
+    /** Identifier. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Забронированная комната. */
+    /** The booked room. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "room_id")
     private Room room;
 
-    /** Email автора брони. */
+    /** Email of the booking's owner. */
     @Column(nullable = false)
     private String ownerEmail;
 
-    /** Начало брони. */
+    /** Start of the booking. */
     @Column(name = "start_time", nullable = false)
     private Instant startTime;
 
-    /** Конец брони. */
+    /** End of the booking. */
     @Column(name = "end_time", nullable = false)
     private Instant endTime;
 
-    /** Статус. */
+    /** Status. */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private BookingStatus status;
 
-    /** Версия для оптимистичной блокировки. */
+    /** Version for optimistic locking. */
     @Version
     private Long version;
 }

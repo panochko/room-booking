@@ -19,7 +19,7 @@ import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Проверки разграничения доступа. */
+/** Access control checks. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

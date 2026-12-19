@@ -3,10 +3,10 @@ package ru.itmo.booking.dto;
 import java.time.Instant;
 
 /**
- * Свободное окно комнаты.
+ * A free time slot of a room.
  *
- * @param from начало окна
- * @param to   конец окна
+ * @param from start of the slot
+ * @param to   end of the slot
  */
 public record TimeSlot(Instant from, Instant to) {
 }

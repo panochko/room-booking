@@ -18,17 +18,17 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 import java.util.stream.Collectors;
 
 /**
- * Преобразует исключения в ответы формата RFC 9457 ({@link ProblemDetail}).
- * Исключения {@code ResponseStatusException} обрабатываются базовым классом.
+ * Converts exceptions into RFC 9457 responses ({@link ProblemDetail}).
+ * {@code ResponseStatusException} is handled by the base class.
  */
 @RestControllerAdvice
 public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
-     * Комната или бронь не найдена.
+     * Room or booking not found.
      *
-     * @param e исключение
-     * @return ответ 404
+     * @param e the exception
+     * @return 404 response
      */
     @ExceptionHandler(EntityNotFoundException.class)
     public ProblemDetail notFound(EntityNotFoundException e) {
@@ -36,30 +36,30 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     /**
-     * Нарушено ограничение БД: дубликат названия комнаты или комната со связанными бронями.
+     * A database constraint was violated: duplicate room name or a room that still has bookings.
      *
-     * @param e исключение
-     * @return ответ 409
+     * @param e the exception
+     * @return 409 response
      */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail conflict(DataIntegrityViolationException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "Нарушено ограничение данных: название уже занято или есть связанные брони");
+                "Data constraint violated: the name is already taken or there are related bookings");
     }
 
     /**
-     * Запись изменил параллельный запрос.
+     * The record was modified by a concurrent request.
      *
-     * @param e исключение
-     * @return ответ 409
+     * @param e the exception
+     * @return 409 response
      */
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ProblemDetail optimisticLock(ObjectOptimisticLockingFailureException e) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Запись уже изменена, повторите запрос");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "The record has already changed, retry the request");
     }
 
     /**
-     * Ошибки валидации тела запроса с перечнем невалидных полей.
+     * Request body validation errors with a list of invalid fields.
      */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(

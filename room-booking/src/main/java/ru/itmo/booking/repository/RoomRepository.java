@@ -10,25 +10,25 @@ import ru.itmo.booking.domain.Room;
 import java.util.Optional;
 
 /**
- * Репозиторий комнат.
+ * Room repository.
  */
 public interface RoomRepository extends JpaRepository<Room, Long> {
 
     /**
-     * Возвращает комнаты вместимостью не меньше заданной.
+     * Returns rooms with at least the given capacity.
      *
-     * @param capacity минимальная вместимость
-     * @param pageable параметры пагинации
-     * @return страница комнат
+     * @param capacity minimum capacity
+     * @param pageable pagination parameters
+     * @return page of rooms
      */
     Page<Room> findByCapacityGreaterThanEqual(int capacity, Pageable pageable);
 
     /**
-     * Находит комнату и блокирует её строку до конца транзакции ({@code SELECT ... FOR UPDATE}).
-     * Параллельные брони одной комнаты выстраиваются в очередь.
+     * Finds a room and locks its row until the transaction ends ({@code SELECT ... FOR UPDATE}).
+     * Concurrent bookings of the same room are queued.
      *
-     * @param id идентификатор комнаты
-     * @return комната, если найдена
+     * @param id room identifier
+     * @return the room, if found
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Room> findWithLockById(Long id);

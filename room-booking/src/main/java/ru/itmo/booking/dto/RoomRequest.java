@@ -5,12 +5,12 @@ import jakarta.validation.constraints.Positive;
 import ru.itmo.booking.domain.Room;
 
 /**
- * Тело запроса на создание или полное обновление комнаты.
+ * Request body for creating or fully updating a room.
  *
- * @param name     уникальное название
- * @param capacity вместимость, человек
- * @param location расположение
- * @param active   доступность для брони; если не указана, комната активна
+ * @param name     unique name
+ * @param capacity capacity, in people
+ * @param location location
+ * @param active   whether the room can be booked; the room is active if omitted
  */
 public record RoomRequest(
         @NotBlank String name,
@@ -19,10 +19,10 @@ public record RoomRequest(
         Boolean active) {
 
     /**
-     * Переносит значения запроса в сущность.
+     * Copies the request values into an entity.
      *
-     * @param room целевая сущность
-     * @return та же сущность
+     * @param room target entity
+     * @return the same entity
      */
     public Room applyTo(Room room) {
         room.setName(name);

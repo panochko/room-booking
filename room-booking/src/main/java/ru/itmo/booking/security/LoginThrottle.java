@@ -9,8 +9,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Ограничение подбора пароля: после 5 неудач за 15 минут вход для пары email + IP блокируется.
- * Хранится в памяти одного экземпляра приложения.
+ * Limits password guessing: after 5 failures within 15 minutes, login is blocked for the email + IP pair.
+ * Kept in the memory of a single application instance.
  */
 @Component
 public class LoginThrottle {

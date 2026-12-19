@@ -3,21 +3,21 @@ package ru.itmo.booking.dto;
 import ru.itmo.booking.domain.Room;
 
 /**
- * Представление комнаты в ответе API.
+ * Room representation in API responses.
  *
- * @param id       идентификатор
- * @param name     название
- * @param capacity вместимость
- * @param location расположение
- * @param active   доступна ли для брони
+ * @param id       identifier
+ * @param name     name
+ * @param capacity capacity
+ * @param location location
+ * @param active   whether the room can be booked
  */
 public record RoomResponse(Long id, String name, int capacity, String location, boolean active) {
 
     /**
-     * Строит ответ из сущности.
+     * Builds a response from an entity.
      *
-     * @param r сущность комнаты
-     * @return DTO для клиента
+     * @param r room entity
+     * @return DTO for the client
      */
     public static RoomResponse from(Room r) {
         return new RoomResponse(r.getId(), r.getName(), r.getCapacity(), r.getLocation(), r.isActive());

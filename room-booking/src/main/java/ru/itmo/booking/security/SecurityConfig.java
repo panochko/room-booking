@@ -19,14 +19,14 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
-/** Правила доступа: всё закрыто, кроме регистрации и входа. */
+/** Access rules: everything is closed except registration and login. */
 @Configuration
 public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
-                // Токен передаётся в заголовке, cookie не используются, поэтому CSRF неприменим.
+                // The token is sent in a header and no cookies are used, so CSRF does not apply.
                 .csrf(c -> c.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
@@ -53,7 +53,7 @@ public class SecurityConfig {
     SecretKey jwtKey(@Value("${app.jwt.secret}") String secret) {
         byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
         if (bytes.length < 32) {
-            throw new IllegalStateException("APP_JWT_SECRET должен быть не короче 32 байт");
+            throw new IllegalStateException("APP_JWT_SECRET must be at least 32 bytes long");
         }
         return new SecretKeySpec(bytes, "HmacSHA256");
     }

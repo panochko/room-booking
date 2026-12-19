@@ -1,16 +1,16 @@
 package ru.itmo.booking.domain;
 
 /**
- * Статус бронирования.
+ * Booking status.
  */
 public enum BookingStatus {
 
-    /** Бронь действует и занимает комнату. */
+    /** The booking is active and occupies the room. */
     CONFIRMED,
 
-    /** Бронь отменена, комната свободна. */
+    /** The booking was cancelled, the room is free. */
     CANCELLED,
 
-    /** Время брони прошло. */
+    /** The booking time has passed. */
     COMPLETED
 }

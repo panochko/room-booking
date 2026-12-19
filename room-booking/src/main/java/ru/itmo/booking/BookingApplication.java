@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import static org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO;
 
 /**
- * Точка входа сервиса бронирования переговорных комнат.
+ * Entry point of the meeting room booking service.
  */
 @SpringBootApplication
 @EnableScheduling
@@ -16,9 +16,9 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 public class BookingApplication {
 
     /**
-     * Запускает приложение.
+     * Starts the application.
      *
-     * @param args аргументы командной строки
+     * @param args command-line arguments
      */
     public static void main(String[] args) {
         SpringApplication.run(BookingApplication.class, args);

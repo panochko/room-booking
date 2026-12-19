@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-/** Учётная запись. Пароль хранится только в виде BCrypt-хеша. */
+/** User account. The password is stored only as a BCrypt hash. */
 @Entity
 @Table(name = "users")
 @Getter

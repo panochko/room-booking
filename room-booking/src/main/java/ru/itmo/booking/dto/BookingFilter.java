@@ -8,13 +8,13 @@ import ru.itmo.booking.domain.BookingStatus;
 import java.time.Instant;
 
 /**
- * Параметры фильтрации броней; незаполненные параметры игнорируются.
+ * Booking filter parameters; empty parameters are ignored.
  *
- * @param roomId     идентификатор комнаты
- * @param ownerEmail точный email автора без учёта регистра
- * @param status     статус брони
- * @param from       брони, начинающиеся не раньше этого момента
- * @param to         брони, начинающиеся не позже этого момента
+ * @param roomId     room identifier
+ * @param ownerEmail exact owner email, case-insensitive
+ * @param status     booking status
+ * @param from       bookings starting no earlier than this moment
+ * @param to         bookings starting no later than this moment
  */
 public record BookingFilter(
         Long roomId,
@@ -24,9 +24,9 @@ public record BookingFilter(
         Instant to) {
 
     /**
-     * Собирает спецификацию из заполненных параметров.
+     * Builds a specification from the parameters that are set.
      *
-     * @return спецификация для {@code findAll}
+     * @return specification for {@code findAll}
      */
     public Specification<Booking> toSpecification() {
         return Specification.allOf(

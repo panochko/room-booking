@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Переговорная комната.
+ * Meeting room.
  */
 @Entity
 @Table(name = "rooms")
@@ -20,23 +20,23 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Room {
 
-    /** Идентификатор. */
+    /** Identifier. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Уникальное название. */
+    /** Unique name. */
     @Column(nullable = false, unique = true)
     private String name;
 
-    /** Вместимость, человек. */
+    /** Capacity, in people. */
     @Column(nullable = false)
     private int capacity;
 
-    /** Расположение, например этаж. */
+    /** Location, for example the floor. */
     private String location;
 
-    /** Доступна ли комната для бронирования. */
+    /** Whether the room can be booked. */
     @Column(nullable = false)
     private boolean active = true;
 }

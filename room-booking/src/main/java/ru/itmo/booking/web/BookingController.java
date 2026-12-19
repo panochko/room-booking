@@ -21,7 +21,7 @@ import ru.itmo.booking.dto.BookingResponse;
 import ru.itmo.booking.service.BookingService;
 
 /**
- * REST-контроллер бронирований.
+ * Booking REST controller.
  */
 @RestController
 @RequestMapping("/api/bookings")
@@ -31,11 +31,11 @@ public class BookingController {
     private final BookingService service;
 
     /**
-     * Возвращает брони с фильтрацией, пагинацией и сортировкой.
+     * Returns bookings with filtering, pagination and sorting.
      *
-     * @param filter   параметры фильтрации из query-строки
-     * @param pageable параметры {@code page}, {@code size}, {@code sort}
-     * @return страница броней
+     * @param filter   filter parameters from the query string
+     * @param pageable {@code page}, {@code size}, {@code sort} parameters
+     * @return page of bookings
      */
     @GetMapping
     public Page<BookingResponse> search(BookingFilter filter, @PageableDefault(sort = "startTime") Pageable pageable,
@@ -44,10 +44,10 @@ public class BookingController {
     }
 
     /**
-     * Возвращает бронь по идентификатору.
+     * Returns a booking by identifier.
      *
-     * @param id идентификатор
-     * @return бронь
+     * @param id identifier
+     * @return the booking
      */
     @GetMapping("/{id}")
     public BookingResponse get(@PathVariable Long id, JwtAuthenticationToken auth) {
@@ -55,10 +55,10 @@ public class BookingController {
     }
 
     /**
-     * Создаёт бронь.
+     * Creates a booking.
      *
-     * @param request данные брони
-     * @return созданная бронь
+     * @param request booking data
+     * @return the created booking
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -67,10 +67,10 @@ public class BookingController {
     }
 
     /**
-     * Отменяет бронь.
+     * Cancels a booking.
      *
-     * @param id идентификатор
-     * @return отменённая бронь
+     * @param id identifier
+     * @return the cancelled booking
      */
     @PatchMapping("/{id}/cancel")
     public BookingResponse cancel(@PathVariable Long id, JwtAuthenticationToken auth) {

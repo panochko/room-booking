@@ -27,7 +27,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * REST-контроллер комнат.
+ * Room REST controller.
  */
 @RestController
 @RequestMapping("/api/rooms")
@@ -38,11 +38,11 @@ public class RoomController {
     private final BookingService bookings;
 
     /**
-     * Возвращает комнаты с пагинацией и сортировкой.
+     * Returns rooms with pagination and sorting.
      *
-     * @param minCapacity минимальная вместимость
-     * @param pageable    параметры {@code page}, {@code size}, {@code sort}
-     * @return страница комнат
+     * @param minCapacity minimum capacity
+     * @param pageable    {@code page}, {@code size}, {@code sort} parameters
+     * @return page of rooms
      */
     @GetMapping
     public Page<RoomResponse> findAll(@RequestParam(defaultValue = "0") int minCapacity,
@@ -51,10 +51,10 @@ public class RoomController {
     }
 
     /**
-     * Возвращает комнату по идентификатору.
+     * Returns a room by identifier.
      *
-     * @param id идентификатор
-     * @return комната
+     * @param id identifier
+     * @return the room
      */
     @GetMapping("/{id}")
     public RoomResponse get(@PathVariable Long id) {
@@ -62,11 +62,11 @@ public class RoomController {
     }
 
     /**
-     * Возвращает свободные окна комнаты на сутки по UTC.
+     * Returns the free slots of a room for one day in UTC.
      *
-     * @param id   идентификатор комнаты
-     * @param date дата в формате {@code yyyy-MM-dd}
-     * @return свободные окна
+     * @param id   room identifier
+     * @param date date in {@code yyyy-MM-dd} format
+     * @return free slots
      */
     @GetMapping("/{id}/availability")
     public List<TimeSlot> availability(@PathVariable Long id,
@@ -75,10 +75,10 @@ public class RoomController {
     }
 
     /**
-     * Создаёт комнату.
+     * Creates a room.
      *
-     * @param request данные комнаты
-     * @return созданная комната
+     * @param request room data
+     * @return the created room
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -87,11 +87,11 @@ public class RoomController {
     }
 
     /**
-     * Полностью обновляет комнату.
+     * Fully updates a room.
      *
-     * @param id      идентификатор
-     * @param request новые данные
-     * @return обновлённая комната
+     * @param id      identifier
+     * @param request new data
+     * @return the updated room
      */
     @PutMapping("/{id}")
     public RoomResponse update(@PathVariable Long id, @Valid @RequestBody RoomRequest request) {
@@ -99,9 +99,9 @@ public class RoomController {
     }
 
     /**
-     * Удаляет комнату.
+     * Deletes a room.
      *
-     * @param id идентификатор
+     * @param id identifier
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

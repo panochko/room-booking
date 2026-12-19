@@ -24,13 +24,13 @@
   <rect x="425" y="160" width="160" height="42" rx="8" fill="#f0f7ff" stroke="#0969da" stroke-width="1.5"/>
 
   <g fill="#24292f" text-anchor="middle" dominant-baseline="middle">
-    <text x="80" y="70">Клиент</text>
+    <text x="80" y="70">Client</text>
     <text x="290" y="70">Controllers</text>
     <text x="505" y="70">Services</text>
     <text x="710" y="70">Repositories</text>
     <text x="905" y="70">PostgreSQL</text>
     <text x="290" y="181">ApiExceptionHandler</text>
-    <text x="505" y="181">Планировщик</text>
+    <text x="505" y="181">Scheduler</text>
   </g>
 
   <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
@@ -46,6 +46,6 @@
     <text x="172" y="38">HTTP / JSON</text>
     <text x="817" y="38">Hibernate</text>
   </g>
-  <text x="305" y="132" font-size="13" fill="#cf222e">ошибки</text>
-  <text x="520" y="132" font-size="13" fill="#0969da">каждую минуту</text>
+  <text x="305" y="132" font-size="13" fill="#cf222e">errors</text>
+  <text x="520" y="132" font-size="13" fill="#0969da">every minute</text>
 </svg>

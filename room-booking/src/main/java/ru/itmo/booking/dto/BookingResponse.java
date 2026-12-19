@@ -6,15 +6,15 @@ import ru.itmo.booking.domain.BookingStatus;
 import java.time.Instant;
 
 /**
- * Представление брони в ответе API.
+ * Booking representation in API responses.
  *
- * @param id         идентификатор
- * @param roomId     идентификатор комнаты
- * @param roomName   название комнаты
- * @param ownerEmail email автора
- * @param startTime  начало
- * @param endTime    конец
- * @param status     статус
+ * @param id         identifier
+ * @param roomId     room identifier
+ * @param roomName   room name
+ * @param ownerEmail owner email
+ * @param startTime  start
+ * @param endTime    end
+ * @param status     status
  */
 public record BookingResponse(
         Long id,
@@ -26,10 +26,10 @@ public record BookingResponse(
         BookingStatus status) {
 
     /**
-     * Строит ответ из сущности.
+     * Builds a response from an entity.
      *
-     * @param b сущность брони
-     * @return DTO для клиента
+     * @param b booking entity
+     * @return DTO for the client
      */
     public static BookingResponse from(Booking b) {
         return new BookingResponse(b.getId(), b.getRoom().getId(), b.getRoom().getName(),

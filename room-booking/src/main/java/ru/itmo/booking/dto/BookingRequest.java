@@ -10,11 +10,11 @@ import ru.itmo.booking.domain.Room;
 import java.time.Instant;
 
 /**
- * Тело запроса на бронирование комнаты.
+ * Request body for booking a room.
  *
- * @param roomId     идентификатор комнаты
- * @param startTime  начало брони, в будущем
- * @param endTime    конец брони, позже начала
+ * @param roomId     room identifier
+ * @param startTime  start of the booking, in the future
+ * @param endTime    end of the booking, after the start
  */
 public record BookingRequest(
         @NotNull Long roomId,
@@ -22,20 +22,20 @@ public record BookingRequest(
         @NotNull Instant endTime) {
 
     /**
-     * Проверяет, что конец позже начала.
+     * Checks that the end is after the start.
      *
-     * @return {@code true}, если период корректен или время не задано
+     * @return {@code true} if the period is valid or a time is missing
      */
-    @AssertTrue(message = "Время окончания должно быть позже начала")
+    @AssertTrue(message = "End time must be after start time")
     public boolean isPeriodValid() {
         return startTime == null || endTime == null || endTime.isAfter(startTime);
     }
 
     /**
-     * Создаёт подтверждённую бронь комнаты.
+     * Creates a confirmed booking of the room.
      *
-     * @param room комната
-     * @return новая сущность
+     * @param room the room
+     * @return new entity
      */
     public Booking toEntity(Room room, String ownerEmail) {
         return Booking.builder().room(room).ownerEmail(ownerEmail).startTime(startTime)

@@ -1,4 +1,4 @@
 package ru.itmo.booking.domain;
 
-/** Роль пользователя. */
+/** User role. */
 public enum Role { USER, ADMIN }

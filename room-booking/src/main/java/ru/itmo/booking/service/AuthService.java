@@ -22,7 +22,7 @@ import java.util.Locale;
 
 import static org.springframework.http.HttpStatus.*;
 
-/** Регистрация, вход и создание первого администратора. */
+/** Registration, login and creation of the first administrator. */
 @Slf4j
 @Service
 public class AuthService implements ApplicationRunner {
@@ -59,7 +59,7 @@ public class AuthService implements ApplicationRunner {
     public void register(Credentials c) {
         String email = normalize(c.email());
         if (users.existsByEmail(email)) {
-            throw new ResponseStatusException(CONFLICT, "Регистрация с этим email невозможна");
+            throw new ResponseStatusException(CONFLICT, "Cannot register with this email");
         }
         users.save(new AppUser(email, passwords.encode(c.password()), Role.USER));
     }
@@ -69,15 +69,15 @@ public class AuthService implements ApplicationRunner {
         String key = email + "|" + ip;
         if (throttle.isBlocked(key)) {
             log.warn("security_event=login_blocked ip={}", ip);
-            throw new ResponseStatusException(TOO_MANY_REQUESTS, "Слишком много попыток, повторите позже");
+            throw new ResponseStatusException(TOO_MANY_REQUESTS, "Too many attempts, try again later");
         }
         AppUser user = users.findByEmail(email).orElse(null);
-        // Хеш проверяется всегда, чтобы время ответа не выдавало, есть ли такой email.
+        // The hash is always checked so that response time does not reveal whether the email exists.
         boolean ok = passwords.matches(c.password(), user == null ? dummyHash : user.getPasswordHash());
         if (user == null || !ok) {
             throttle.failed(key);
             log.warn("security_event=login_failed ip={}", ip);
-            throw new ResponseStatusException(UNAUTHORIZED, "Неверный email или пароль");
+            throw new ResponseStatusException(UNAUTHORIZED, "Invalid email or password");
         }
         throttle.succeeded(key);
         Instant now = Instant.now();

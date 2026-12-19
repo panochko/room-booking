@@ -16,29 +16,29 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * Репозиторий бронирований.
+ * Booking repository.
  */
 public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpecificationExecutor<Booking> {
 
     /**
-     * Поиск по спецификации; комната подгружается тем же запросом, чтобы не было N+1.
+     * Search by specification; the room is loaded by the same query to avoid N+1.
      *
-     * @param spec     условия фильтрации
-     * @param pageable параметры пагинации
-     * @return страница броней
+     * @param spec     filter conditions
+     * @param pageable pagination parameters
+     * @return page of bookings
      */
     @Override
     @EntityGraph(attributePaths = "room")
     Page<Booking> findAll(Specification<Booking> spec, Pageable pageable);
 
     /**
-     * Проверяет, пересекается ли период с бронями комнаты в заданном статусе.
+     * Checks whether a period overlaps the room's bookings in the given status.
      *
-     * @param roomId      идентификатор комнаты
-     * @param status      статус броней
-     * @param periodStart начало периода
-     * @param periodEnd   конец периода
-     * @return {@code true}, если пересечение есть
+     * @param roomId      room identifier
+     * @param status      booking status
+     * @param periodStart start of the period
+     * @param periodEnd   end of the period
+     * @return {@code true} if there is an overlap
      */
     @Query("""
             select count(b) > 0 from Booking b
@@ -48,13 +48,13 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
                               @Param("periodStart") Instant periodStart, @Param("periodEnd") Instant periodEnd);
 
     /**
-     * Возвращает брони комнаты, пересекающиеся с периодом, по возрастанию начала.
+     * Returns the room's bookings that overlap the period, ordered by start time.
      *
-     * @param roomId      идентификатор комнаты
-     * @param status      статус броней
-     * @param periodStart начало периода
-     * @param periodEnd   конец периода
-     * @return брони периода
+     * @param roomId      room identifier
+     * @param status      booking status
+     * @param periodStart start of the period
+     * @param periodEnd   end of the period
+     * @return bookings within the period
      */
     @Query("""
             select b from Booking b
@@ -65,12 +65,12 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
                                   @Param("periodStart") Instant periodStart, @Param("periodEnd") Instant periodEnd);
 
     /**
-     * Массово переводит завершившиеся брони в новый статус.
+     * Moves finished bookings to a new status in bulk.
      *
-     * @param oldStatus исходный статус
-     * @param newStatus новый статус
-     * @param now       момент, раньше которого должна закончиться бронь
-     * @return число обновлённых броней
+     * @param oldStatus current status
+     * @param newStatus new status
+     * @param now       the moment before which a booking must have ended
+     * @return number of updated bookings
      */
     @Modifying
     @Query("update Booking b set b.status = :newStatus where b.status = :oldStatus and b.endTime < :now")
